@@ -4,8 +4,8 @@
  * Para publicar um vídeo, preencha o endereço na lista VIDEOS abaixo. Vale:
  *   - um arquivo de vídeo do próprio site (ex.: 'videos/libras/como-ler.mp4');
  *   - um link do YouTube ou do Vimeo (ex.: 'https://www.youtube.com/watch?v=XXXX').
- * Os botões aparecem sempre. Enquanto o endereço estiver vazio, o botão daquele trecho fica
- * tracejado, marcado "em breve", e não abre nada (avisa o leitor surdo de que o vídeo está a caminho).
+ * O botão de um trecho só aparece quando o endereço do vídeo dele estiver preenchido.
+ * Enquanto estiver vazio, não há botão nenhum naquele trecho.
  *
  * A tradução automática do texto da página fica com o VLibras (widget do governo federal, em index.html).
  */
@@ -59,6 +59,7 @@
   // ---------- botões ----------
   const botao = (id, titulo) => {
     const tem = !!VIDEOS[id];
+    if (!tem) return null; // sem vídeo publicado, o botão não aparece (nada de "em breve")
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tg-libras' + (tem ? '' : ' tg-libras-embreve'); b.dataset.libras = id;
     b.innerHTML = MAO + '<span>Ver em Libras</span>' + (tem ? '' : '<small>em breve</small>');
@@ -90,24 +91,4 @@
   });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monta); else monta();
-})();
-
-/*
- * Botão do VLibras (widget do governo federal) no canto de baixo, à direita.
- * O widget o desenha fixo no meio da altura da tela, à direita, e ali ele cobria os valores das barras
- * no celular. Ele vive num shadow DOM aberto (#vlibras-access-wrapper), onde o CSS da página não chega:
- * quando o botão aparece, entra uma regra dentro dele. Se o widget mudar e o elemento não existir, nada acontece.
- */
-(() => {
-  const CSS = '#vlibras-access{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}';
-  const ajusta = () => {
-    const raiz = document.getElementById('vlibras-access-wrapper')?.shadowRoot;
-    if (!raiz || raiz.querySelector('style[data-bussola]')) return !!raiz;
-    const s = document.createElement('style'); s.dataset.bussola = ''; s.textContent = CSS; raiz.append(s);
-    return true;
-  };
-  if (ajusta()) return;
-  const mo = new MutationObserver(() => { if (ajusta()) mo.disconnect(); });
-  mo.observe(document.body, { childList: true });
-  setTimeout(() => mo.disconnect(), 30000); // o widget não veio (sem rede): para de esperar
 })();

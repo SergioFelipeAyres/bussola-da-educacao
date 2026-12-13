@@ -868,6 +868,6 @@ html.nav-recolhida:not(:has(.nav:focus-within)) .tg-rec-fixo{top:0}
 .tg select{min-height:2.75rem}
 .tg .tg-fact-link,.tg .tg-fim-citar{display:inline-flex;align-items:center;min-height:2.75rem}
 
-/* celular: o botão do VLibras fica fixo no canto de baixo, à direita (js/libras.js). As linhas de barra reservam
+/* celular: o botão do VLibras fica fixo à direita, no meio da altura da tela (posição padrão do widget). As linhas de barra reservam
    uma faixa à direita, para o valor de nenhuma barra parar embaixo dele quando o leitor para de rolar */
 @media (max-width:35em){.tg-bar-row{padding-right:1.25rem}}
