@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualização de dados como prática comunicacional · Defesa</title>
+<link rel="icon" href="img/defesa/marca.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600&display=swap">
+<style>
+/* =====================================================================
+   Bússola da Educação · "O Caderno Escolar" (DESIGN.md do site)
+   Folha pautada, margem dupla rosa, furos de fichário, lições numeradas,
+   marca-texto amarelo, post-it com fita, uma cor por capítulo.
+   ===================================================================== */
+:root{
+  --azul:#2f5fd0; --azul-profundo:#2448b8; --amarelo:#ffd166;
+  --teal:#0b8a7f; --laranja:#c95f0e; --roxo:#591987; --rosa:#c73674; --grafite:#454d60;
+  --vermelho:#cf4339;
+  --tinta:#1b1d24; --tinta-suave:#5d6170; --papel:#f4f6fb; --painel:#fff;
+  --linha:#e2e3ea; --trilho:#e9eaf0; --cinza:#a9adbd; --cinza-grupo:#80869a; --cinza-vazio:#7d8194;
+  --logo:#06234d; --ouro:#d59f18;
+  --pauta:32px;
+  --pauta-cor:color-mix(in srgb,var(--azul) 15%,#fff);
+  --margem-cor:color-mix(in srgb,var(--rosa) 55%,#fff);
+  --margem-cor2:color-mix(in srgb,var(--rosa) 32%,#fff);
+  --marca-texto:color-mix(in srgb,var(--amarelo) 92%,#fff);
+  --postit:color-mix(in srgb,var(--amarelo) 62%,#fff);
+  --f-display:"Bricolage Grotesque","Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --f-sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
+  --f-mao:"Caveat","Segoe Print",cursive;
+  --sec:var(--azul);
+  --sec-texto:color-mix(in oklab,var(--sec) 85%,#000);
+}
+html,body,.reveal-viewport{background:var(--papel);}
+.reveal{font-family:var(--f-sans);font-size:24px;color:var(--tinta);line-height:1.4;}
+.reveal .slides{text-align:left;}
+.reveal ::selection{background:var(--marca-texto);}
+
+/* ---------- a folha ---------- */
+.reveal .slides>section{
+  height:720px;box-sizing:border-box;padding:56px 72px 64px 136px!important;
+  background:
+    radial-gradient(circle at 46px 50%,var(--papel) 0 9px,#cfd3df 9px 10.5px,transparent 11px) 0 0/92px 144px repeat-y,
+    linear-gradient(90deg,transparent 98px,var(--margem-cor) 98px 100px,transparent 100px 104px,var(--margem-cor2) 104px 105px,transparent 105px),
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--pauta) - 1px),var(--pauta-cor) calc(var(--pauta) - 1px) var(--pauta)),
+    var(--painel);
+  box-shadow:0 18px 50px -24px rgba(27,29,36,.28);
+}
+.reveal .slides>section.limpa{background:
+    radial-gradient(circle at 46px 50%,var(--papel) 0 9px,#cfd3df 9px 10.5px,transparent 11px) 0 0/92px 144px repeat-y,
+    linear-gradient(90deg,transparent 98px,var(--margem-cor) 98px 100px,transparent 100px 104px,var(--margem-cor2) 104px 105px,transparent 105px),
+    linear-gradient(color-mix(in srgb,var(--painel) 92%,transparent),color-mix(in srgb,var(--painel) 92%,transparent)),
+    repeating-linear-gradient(180deg,transparent 0 calc(var(--pauta) - 1px),var(--pauta-cor) calc(var(--pauta) - 1px) var(--pauta)),
+    var(--painel);}
+.s{position:relative;height:100%;display:flex;flex-direction:column;gap:22px;}
+.s.centro{justify-content:center;}
+
+/* capítulos (The Capítulo Rule) */
+.c-azul{--sec:var(--azul)} .c-roxo{--sec:var(--roxo)} .c-teal{--sec:var(--teal)}
+.c-laranja{--sec:var(--laranja)} .c-rosa{--sec:var(--rosa)} .c-grafite{--sec:var(--grafite)}
+/* o tom de texto precisa ser recalculado onde --sec muda (senão herda o azul do :root) */
+.c-azul,.c-roxo,.c-teal,.c-laranja,.c-rosa,.c-grafite{--sec-texto:color-mix(in oklab,var(--sec) 85%,#000);}
+
+/* ---------- tipografia ---------- */
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;color:var(--tinta);text-transform:none;}
+.reveal h1{font-size:64px;}
+.reveal h2{font-size:44px;line-height:1.08;}
+.reveal h3{font-size:24px;font-weight:700;letter-spacing:-.005em;line-height:1.2;}
+.reveal p{margin:0;}
+.reveal ul{margin:0;padding:0;list-style:none;}
+.reveal a{color:var(--azul-profundo);text-decoration:underline;text-underline-offset:4px;}
+.lead{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.3;color:var(--tinta-suave);}
+.frase{font-family:var(--f-display);font-weight:800;font-size:56px;line-height:1.06;letter-spacing:-.02em;}
+.frase.m{font-size:44px;}
+.mono{font-family:var(--f-mono);}
+
+/* lição: rótulo mono + fio na cor do capítulo */
+.licao{display:flex;align-items:center;gap:14px;font-family:var(--f-mono);font-size:15px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-suave);}
+.licao b{font-weight:500;color:var(--painel);background:var(--sec-texto);padding:5px 10px;border-radius:2px;}
+.licao::after{content:"";flex:1;height:2px;background:var(--sec);opacity:.85;max-width:120px;}
+
+/* marca-texto: o texto continua em Tinta */
+.grifo{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em;
+  background:linear-gradient(100deg,transparent .15em,var(--marca-texto) .25em calc(100% - .15em),transparent calc(100% - .05em)) 0 68%/100% 52% no-repeat;}
+.grifo.cheio{background-size:100% 82%;background-position:0 60%;}
+/* grifo animado ao abrir o slide: a palavra já está lá, só a marcação é "passada" */
+.reveal .slides section .grifo.anima{background-size:0% 52%;transition:background-size .8s ease;}
+.reveal .slides section.present .grifo.anima{background-size:100% 52%;transition-delay:.6s;}
+.reveal .slides section.present .grifo.anima.d2{transition-delay:1.5s;}
+
+/* anotação à mão (só enfeite) */
+.mao{font-family:var(--f-mao);font-weight:600;font-size:30px;line-height:1.05;color:var(--sec-texto);}
+
+/* rodapé: referências e marca */
+.refs{position:absolute;left:0;right:220px;bottom:-40px;font-size:14px;line-height:1.35;color:var(--tinta-suave);}
+.marca-rodape{position:absolute;right:0;bottom:-44px;height:22px;opacity:.9;}
+.reveal .slide-number{background:transparent;color:var(--tinta-suave);font-family:var(--f-mono);font-size:13px;right:18px;bottom:14px;}
+.reveal .progress{color:var(--azul);height:4px;}
+.reveal .controls{color:var(--azul);}
+
+/* ---------- componentes ---------- */
+.folha{background:var(--painel);border:1px solid var(--linha);border-radius:3px;padding:22px 24px;box-shadow:0 8px 22px -16px rgba(27,29,36,.35);}
+.folha .rot{display:block;font-family:var(--f-mono);font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--sec-texto);margin-bottom:8px;}
+.folha h3{margin-bottom:8px;}
+.folha p{font-size:20px;color:var(--tinta);}
+.folha.fio{border-top:5px solid var(--sec);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;}
+.grow{flex:1;min-height:0;}
+.autor{font-family:var(--f-mono);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--sec-texto);display:block;margin-bottom:6px;}
+
+/* post-it "Você sabia?" com fita */
+.postit{position:relative;background:var(--postit);padding:30px 28px 26px;border-radius:2px;box-shadow:0 14px 26px -18px rgba(27,29,36,.5);rotate:-2deg;}
+.postit::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;translate:-50% 0;rotate:4deg;background:color-mix(in srgb,#dfe6fb 75%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.06);}
+
+/* imagem de material analisado: "recorte colado na folha" */
+.recorte{background:var(--painel);border:1px solid var(--linha);border-radius:3px;padding:8px;box-shadow:0 10px 24px -16px rgba(27,29,36,.45);}
+.recorte img{display:block;width:100%;height:100%;object-fit:contain;margin:0;}
+.fonte{font-size:14px;color:var(--tinta-suave);margin-top:8px;}
+
+/* listas de atende / não atende */
+.lista-av{display:flex;flex-direction:column;gap:22px;justify-content:center;}
+.lista-av h3{display:flex;align-items:center;gap:10px;font-size:22px;}
+.lista-av ul{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+.lista-av li{position:relative;padding-left:30px;font-size:21px;line-height:1.3;}
+.lista-av .sim li::before,.lista-av .nao li::before{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;font-family:var(--f-sans);}
+.lista-av .sim li::before{content:"✓";background:var(--teal);}
+.lista-av .nao li::before{content:"✕";background:var(--grafite);}
+.etq{font-family:var(--f-mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:2px;}
+.etq.sim{background:color-mix(in srgb,var(--teal) 14%,#fff);color:color-mix(in oklab,var(--teal) 80%,#000);}
+.etq.nao{background:var(--trilho);color:var(--grafite);}
+
+/* layout de análise: imagem | listas */
+.analise{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;flex:1;min-height:0;}
+.analise .esq{display:flex;flex-direction:column;min-height:0;}
+.analise .esq .recorte{flex:1;min-height:0;}
+.subt{font-family:var(--f-display);font-weight:600;font-size:24px;color:var(--tinta-suave);margin-top:4px;}
+
+/* matriz: quadradinhos por critério */
+.dim{display:flex;flex-direction:column;gap:10px;background:var(--painel);border:1px solid var(--linha);border-top:5px solid var(--sec);border-radius:3px;padding:16px 16px 18px;box-shadow:0 8px 22px -16px rgba(27,29,36,.35);}
+.dim .n{font-family:var(--f-mono);font-size:13px;color:var(--sec-texto);letter-spacing:.05em;}
+.dim h3{font-size:20px;min-height:50px;hyphens:auto;}
+.dim p{font-size:19px;color:var(--tinta-suave);line-height:1.3;}
+.qs{display:flex;flex-wrap:wrap;gap:5px;min-height:22px;}
+.qs i{width:22px;height:22px;border-radius:3px;background:var(--sec);display:block;}
+.qs i.parcial{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sec) 28%,#fff) 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 2.5px var(--sec);}
+.qs i.vazio{background:var(--trilho);box-shadow:inset 0 0 0 1.3px var(--cinza-vazio);}
+.legenda{display:flex;gap:26px;align-items:center;font-size:17px;color:var(--tinta-suave);}
+.legenda span{display:inline-flex;align-items:center;gap:8px;}
+.legenda i{width:20px;height:20px;border-radius:3px;display:inline-block;background:var(--grafite);}
+.legenda i.parcial{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--grafite) 28%,#fff) 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 2.5px var(--grafite);}
+
+/* waffle das 112 tabelas */
+.waffle{display:grid;grid-template-columns:repeat(16,30px);gap:6px;}
+.waffle i{width:30px;height:30px;border-radius:3px;background:var(--azul);display:block;transition:opacity .5s,transform .5s;}
+.waffle i.g{background:var(--teal);}
+.waffle.foco i:not(.usa){opacity:.16;}
+.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;}
+
+/* público: chips */
+.publico{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:end;}
+.publico .p{background:var(--painel);border:1px solid var(--linha);border-radius:3px;padding:18px 18px;font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.15;min-height:96px;display:flex;align-items:flex-end;box-shadow:0 8px 22px -16px rgba(27,29,36,.35);}
+.publico .p.foco{background:var(--postit);border-color:transparent;position:relative;}
+.publico .p.foco::after{content:"foco da Bússola";position:absolute;top:-34px;right:4px;font-family:var(--f-mao);font-weight:600;font-size:26px;color:var(--sec-texto);}
+
+/* três problemas */
+.desenho{height:190px;background:var(--papel);border-radius:3px;margin-bottom:14px;position:relative;overflow:hidden;
+  background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);background-size:20px 20px;}
+.barra-v{display:flex;align-items:flex-end;gap:5px;height:84px;}
+.barra-v i{width:14px;background:var(--cinza);display:block;border-radius:1px 1px 0 0;}
+.barra-v i.r{background:var(--vermelho);}
+.balao{position:relative;background:#fff;border:2px solid var(--tinta);border-radius:14px;padding:10px 14px;font-size:18px;min-height:46px;min-width:200px;}
+.balao::after{content:"";position:absolute;left:30px;bottom:-12px;width:18px;height:18px;background:#fff;border-right:2px solid var(--tinta);border-bottom:2px solid var(--tinta);rotate:45deg;}
+
+.balao.dir::after{left:auto;right:-12px;bottom:auto;top:22px;rotate:-45deg;}
+/* navegador para a demonstração */
+.navegador{flex:1;min-height:0;display:flex;flex-direction:column;border:1px solid var(--linha);border-radius:6px;overflow:hidden;background:var(--painel);box-shadow:0 18px 40px -24px rgba(27,29,36,.5);}
+.navegador .barra{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--trilho);font-family:var(--f-mono);font-size:13px;color:var(--tinta-suave);}
+.navegador .barra i{width:11px;height:11px;border-radius:50%;background:var(--cinza);display:block;}
+.navegador .barra span{margin-left:10px;background:#fff;border-radius:4px;padding:3px 12px;flex:1;}
+/* o site é desenhado numa tela maior (largura de desktop) e reduzido para caber no quadro */
+.navegador .tela{--z:.75;flex:1;position:relative;overflow:hidden;min-height:0;}
+.navegador iframe{position:absolute;top:0;left:0;width:calc(100% / var(--z));height:calc(100% / var(--z));transform:scale(var(--z));transform-origin:0 0;border:0;background:var(--papel);}
+
+/* botão etiqueta chanfrada (botão principal do site) */
+.botao{display:inline-flex;align-items:center;gap:12px;background:var(--tinta);color:#fff!important;text-decoration:none!important;font-family:var(--f-display);font-weight:700;font-size:28px;padding:14px 30px 14px 26px;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));}
+
+/* capa */
+.capa-meta{display:grid;grid-template-columns:150px 1fr;row-gap:6px;column-gap:16px;font-size:19px;}
+.capa-meta dt{font-family:var(--f-mono);font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-suave);padding-top:3px;}
+.capa-meta dd{margin:0;}
+
+/* pastilha de ícone de seção (DESIGN.md): traço 1.9, fundo do tema a 12%, borda a 30%, raio 6px */
+.pastilha{width:60px;height:60px;flex:none;display:grid;place-items:center;border-radius:6px;
+  background:color-mix(in srgb,var(--sec) 12%,#fff);border:1px solid color-mix(in srgb,var(--sec) 30%,#fff);}
+.pastilha svg{width:32px;height:32px;fill:none;stroke:var(--sec);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+/* trabalhos futuros: limite → próximo passo */
+.futuro .folha{padding:24px 26px;display:flex;flex-direction:column;gap:10px;}
+.futuro .topo{display:flex;align-items:center;gap:14px;margin-bottom:4px;}
+.futuro .n{font-family:var(--f-mono);font-size:14px;letter-spacing:.05em;color:var(--sec-texto);}
+.futuro h3{font-size:26px;}
+.futuro .passo{margin-top:auto;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--sec) 55%,#fff);display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;}
+.futuro .passo svg{width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--sec-texto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.futuro .passo p{font-size:19px;}
+/* três materiais: cartões iguais, imagens na mesma proporção, legendas alinhadas */
+.materiais{gap:24px;margin:auto 0;align-items:stretch;}
+.materiais figure{margin:0;padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;}
+.materiais .rot{margin:0;}
+.materiais .quadro{aspect-ratio:16/9;border:1px solid var(--linha);border-radius:3px;overflow:hidden;background:var(--papel);}
+.materiais .quadro img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;margin:0;}
+.materiais figcaption{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;min-height:2.4em;}
+/* foto recortada presa ao canto inferior direito da folha (sangra para fora, sem mostrar a borda do recorte) */
+.canto-foto{position:absolute;top:-56px;right:-72px;bottom:-64px;left:-136px;overflow:hidden;pointer-events:none;z-index:0;}
+.canto-foto img{position:absolute;bottom:0;max-width:none;margin:0;}
+/* citação em destaque: aspas grandes na cor do capítulo */
+.reveal blockquote.citacao{position:relative;margin:30px 0 0;padding:0;width:auto;background:none;box-shadow:none;font-style:normal;}
+/* aspas "penduradas" na margem rosa do caderno: o texto fica alinhado com o resto */
+.citacao::before{content:"“";position:absolute;left:-62px;top:-18px;font-family:var(--f-display);font-weight:800;font-size:140px;line-height:1;color:var(--sec);}
+.citacao p{font-family:var(--f-display);font-weight:800;font-size:54px;line-height:1.04;letter-spacing:-.025em;color:var(--tinta);}
+/* a tese do autor, como conclusão da citação */
+.reveal .tese{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin-top:22px;margin-bottom:24px;font-size:22px;line-height:1.35;color:var(--tinta-suave);max-width:30em;}
+.tese b{color:var(--tinta);}
+.tese svg{width:26px;height:26px;margin-top:2px;fill:none;stroke:var(--sec-texto);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.citacao cite{display:block;margin-top:12px;font-style:normal;font-family:var(--f-mono);font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--sec-texto);}
+.citacao cite::before{content:"— ";}
+/* autores em lista: folhas baixas, autor e ideia lado a lado */
+/* autores em folhas, como nos outros slides (fundo branco, borda de 1px, cantos de 3px, sombra baixa) */
+.autores-lista{display:flex;flex-direction:column;gap:10px;}
+.autores-lista li{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;padding:12px 18px;background:var(--painel);border:1px solid var(--linha);border-radius:3px;box-shadow:0 8px 22px -16px rgba(27,29,36,.35);}
+.autores-lista .autor{margin:0;}
+.autores-lista p{font-size:18px;line-height:1.3;}
+/* utilidades */
+.muted{color:var(--tinta-suave);}
+.fragment.sobe{transform:translateY(16px);} .fragment.sobe.visible{transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal *{transition:none!important;}}
+/* matriz em tabela (ficha de avaliação) */
+.ficha-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;flex:1;min-height:0;align-items:start;}
+.ficha-dir{display:flex;flex-direction:column;gap:18px;}
+.ficha{width:100%;border-collapse:collapse;font-size:15px;line-height:1.3;background:var(--painel);box-shadow:0 8px 22px -16px rgba(27,29,36,.35);}
+.ficha thead th{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--tinta-suave);text-align:center;padding:6px 4px;border-bottom:2px solid var(--tinta);}
+.ficha thead th:nth-child(2){text-align:left;}
+.ficha td{padding:3px 8px;border-bottom:1px solid var(--linha);color:var(--tinta);}
+.ficha td.n{font-family:var(--f-mono);font-size:12px;color:var(--sec-texto);width:34px;}
+.ficha td:nth-child(n+3){width:34px;text-align:center;padding:3px 2px;}
+.ficha td i{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--cinza);vertical-align:middle;}
+.ficha tr.dim-l th{text-align:left;font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--sec-texto);padding:6px 8px 4px;border-left:4px solid var(--sec);background:color-mix(in srgb,var(--sec) 7%,#fff);}
+.escala-def{display:flex;flex-direction:column;gap:7px;}
+.escala-def .rot{font-family:var(--f-mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-suave);}
+.escala-def div{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px;}
+.escala-def p{font-size:16px;line-height:1.35;color:var(--tinta-suave);margin:0;}
+.escala-def p b{color:var(--tinta);}
+.escala-def i{font-style:normal;font-family:var(--f-mono);font-size:12px;font-weight:600;height:26px;border-radius:3px;display:grid;place-items:center;box-sizing:border-box;}
+.escala-def .e-a{background:var(--grafite);color:#fff;}
+.escala-def .e-p{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--grafite) 22%,#fff) 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 2px var(--grafite);color:var(--tinta);}
+.escala-def .e-n{background:#fff;box-shadow:inset 0 0 0 2px var(--grafite);color:var(--tinta);}
+.escala-def .e-na{background:var(--trilho);color:var(--tinta-suave);}
+.escala-def .e-nt{background:#fff;border:2px dashed var(--cinza-vazio);color:var(--tinta-suave);}
+.nota-resumo{border:1.5px dashed color-mix(in srgb,var(--sec) 55%,#fff);border-radius:4px;padding:10px 14px;background:color-mix(in srgb,var(--sec) 5%,#fff);}
+.nota-resumo .rot{display:block;font-family:var(--f-mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--sec-texto);margin-bottom:4px;}
+.nota-resumo p{font-size:17px;line-height:1.35;margin:0;}
+/* agradecimento com as três personas */
+.trio{position:absolute;left:-40px;right:-72px;bottom:-64px;display:flex;justify-content:center;align-items:flex-end;gap:10px;pointer-events:none;}
+.trio figure{position:relative;margin:0;display:flex;justify-content:center;}
+.trio img{display:block;width:auto;max-width:none;margin:0;}
+.trio figcaption{position:absolute;left:50%;bottom:22px;translate:-50% 0;white-space:nowrap;background:var(--postit);padding:6px 14px;border-radius:2px;font-size:17px;box-shadow:0 10px 20px -14px rgba(27,29,36,.5);rotate:-2deg;}
+.trio figure:nth-child(2) figcaption{rotate:1.5deg;}
+.trio figcaption b{font-family:var(--f-display);font-weight:800;font-size:20px;margin-right:6px;}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============ 1 · CAPA ============ -->
+<section class="c-azul" data-transition="fade">
+  <div class="s" style="justify-content:space-between">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="licao" style="gap:10px"><b>Defesa de dissertação</b> FGV · 2026</span>
+      <img src="img/defesa/marca-nome.svg" alt="Bússola da Educação" style="height:34px;margin:0">
+    </div>
+    <div>
+      <h1 style="font-size:76px;line-height:1">Visualização de dados<br>como <span class="grifo">prática comunicacional</span></h1>
+      <p class="lead" style="margin-top:20px">escolhas visuais, mediação e produção de sentidos</p>
+    </div>
+    <dl class="capa-meta" style="margin:0">
+      <dt>Autor</dt><dd>Sérgio Felipe de Oliveira Carvalho Mesquita Ayres</dd>
+      <dt>Orientadora</dt><dd>Prof.ª Dr.ª Danielle Sanches</dd>
+      <dt>Banca</dt><dd>Patrícia Werner · José Henrique Paim</dd>
+      <dt>Programa</dt><dd>Mestrado Profissional em Comunicação Digital e Cultura de Dados</dd>
+    </dl>
+  </div>
+  <aside class="notes">Tempo: 30 s. Agradecimento breve à banca e à orientadora. "Vou mostrar como as escolhas visuais mudam quem consegue ler dados públicos, e o protótipo que construí a partir disso."</aside>
+</section>
+
+<!-- ============ 2 · MÁRCIA ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 01</b> Abertura · quem lê o dado?</span>
+    <div style="display:grid;grid-template-columns:1fr 460px;gap:20px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px">
+        <div class="postit" style="width:330px;margin-top:20px">
+          <p class="num" style="font-size:44px">Márcia</p>
+          <p style="font-size:22px;margin-top:8px"><b>63 anos</b></p>
+          <p style="font-size:20px">Diretora de uma escola municipal no interior</p>
+        </div>
+        <p class="frase fragment sobe" style="font-size:54px">O dado existe.<br>Mas ele foi feito <span class="grifo">pra ela?</span></p>
+      </div>
+      <div style="position:relative;margin:-56px -72px -64px 0;overflow:hidden">
+        <img src="img/defesa/marcia.png" alt="Fotografia: mulher de 63 anos, de blazer amarelo, segurando um celular" style="position:absolute;bottom:-30px;left:50%;translate:-52% 0;height:720px;max-width:none;margin:0">
+      </div>
+    </div>
+    <div class="balao dir" style="position:absolute;top:60px;right:330px;font-size:22px;font-family:var(--f-display);font-weight:700;width:270px">Escolas como a minha usam internet em sala?</div>
+  </div>
+  <aside class="notes">Tempo: 1 min 20 s. Dar ênfase: ponto que a orientadora pediu para desenvolver. Desloca o foco da suposta limitação do receptor para as escolhas de quem produz. Spinillo e o letramento visual-gráfico; o designer com dimensão empática.</aside>
+</section>
+
+<!-- ============ 2a · JÚLIA ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 01</b> Abertura · quem lê o dado?</span>
+    <div style="display:grid;grid-template-columns:1fr 460px;gap:20px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px">
+        <div class="postit" style="width:340px;margin-top:20px;rotate:2deg">
+          <p class="num" style="font-size:44px">Júlia</p>
+          <p style="font-size:22px;margin-top:8px"><b>16 anos</b></p>
+          <p style="font-size:20px">Aluna do 2º ano do ensino médio, escola estadual na periferia de uma capital</p>
+        </div>
+        <p class="frase fragment sobe" style="font-size:46px">O debate está na sala dela.<br>O dado <span class="grifo">chega até ela?</span></p>
+      </div>
+      <div style="position:relative;margin:-56px -72px -64px 0;overflow:hidden">
+        <img src="img/defesa/julia.png" alt="Fotografia: jovem de 16 anos, de camiseta branca e mochila, segurando um tablet" style="position:absolute;bottom:-40px;left:50%;translate:-50% 0;height:700px;max-width:none;margin:0">
+      </div>
+    </div>
+    <div class="balao dir" style="position:absolute;top:70px;right:345px;font-size:22px;font-family:var(--f-display);font-weight:700;width:300px">Como as escolas estão lidando com o celular e a inteligência artificial?</div>
+  </div>
+  <aside class="notes">Tempo: 40 s. A Márcia não está sozinha: a comunidade escolar também é quem estuda.
+  JÚLIA, 16 anos, aluna do 2º ano do ensino médio numa escola estadual da periferia de uma capital. Quer saber como as escolas estão lidando com o celular e a inteligência artificial: um debate que ela vive na sala de aula, com a proibição do celular (Lei n. 15.100/2025) e a chegada da IA.</aside>
+</section>
+
+<!-- ============ 2a · MARCOS ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 01</b> Abertura · quem lê o dado?</span>
+    <div style="display:grid;grid-template-columns:1fr 470px;gap:20px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px">
+        <div class="postit" style="width:340px;margin-top:20px">
+          <p class="num" style="font-size:44px">Marcos</p>
+          <p style="font-size:22px;margin-top:8px"><b>42 anos</b></p>
+          <p style="font-size:20px">Professor dos anos iniciais na rede municipal, formado em Pedagogia</p>
+        </div>
+        <p class="frase fragment sobe" style="font-size:54px">Perguntas diferentes,<br><span class="grifo">a mesma pesquisa.</span></p>
+      </div>
+      <div style="position:relative;margin:-56px -72px -64px 0;overflow:hidden">
+        <img src="img/defesa/marcos.png" alt="Fotografia: homem de 42 anos, de óculos e camisa verde, de braços cruzados numa sala de aula" style="position:absolute;bottom:0;left:50%;translate:-46% 0;height:600px;max-width:none;margin:0">
+      </div>
+    </div>
+    <div class="balao dir" style="position:absolute;top:70px;right:350px;font-size:22px;font-family:var(--f-display);font-weight:700;width:300px">Como a minha escola se compara às outras da rede, da região, do campo e da cidade?</div>
+  </div>
+  <aside class="notes">Tempo: 40 s. E também quem dá aula.
+  MARCOS, 42 anos, professor dos anos iniciais na rede municipal, formado em Pedagogia. Quer comparar a escola dele com outras (rede, região, zona rural ou urbana) para argumentar com a direção e a secretaria por equipamentos e formação.
+  Fechar: as três perguntas (Márcia, Júlia e Marcos) têm resposta na TIC Educação. A questão é se essa resposta chega até eles.</aside>
+</section>
+
+<!-- ============ 2b · O QUE ELES ENCONTRAM ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 01</b> Abertura · o que eles encontram</span>
+    <div style="display:grid;grid-template-columns:360px 1fr;gap:36px;flex:1;min-height:0;align-items:center">
+      <div>
+                <p class="frase m" style="font-size:42px">É isto que eles <span class="grifo">encontram.</span></p>
+        <p style="font-size:19px;color:var(--tinta-suave);margin-top:16px;line-height:1.4">Os resultados da TIC Educação chegam em 112 tabelas como esta: só números, sem nenhuma frase que explique o que eles dizem.</p>
+        <p class="mao fragment sobe" style="margin-top:24px;rotate:-3deg">a resposta está aqui…<br>em algum lugar →</p>
+      </div>
+      <div class="recorte" style="height:470px"><img src="img/defesa/tabela-resultados.png" alt="Exemplo de tabela de resultados do Cetic.br, cheia de percentuais recortados por região, área e localização"></div>
+    </div>
+    <p class="refs">Fonte: NIC.br/Cetic.br, TIC Educação 2025, tabelas de resultados (v1.0)</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 30 s. "Se a Márcia, a Júlia ou o Marcos forem atrás da resposta no Cetic.br, é isto que vão encontrar." A tabela é só um exemplo: os resultados da pesquisa estão em 112 tabelas como esta, com os números recortados por região, área e localização e nenhuma frase que diga o que eles significam. O dado está correto e está lá, mas o trabalho de interpretar fica todo com o leitor. Não analisar ainda: só deixar o desconforto no ar e seguir para a hipótese.</aside>
+</section>
+
+<!-- ============ 3 · HIPÓTESE ============ -->
+<section class="c-roxo">
+  <div class="s centro">
+    <span class="licao"><b>Lição 01</b> Hipótese</span>
+    <p class="frase m" style="max-width:38ch;font-size:36px;line-height:1.22">Os materiais de divulgação do Cetic.br, embora tenham rigor estatístico apurado, adotam visualizações e linguagens que favorecem quem já tem <span class="grifo anima">letramento em dados</span>. Escolhas de design que privilegiam uma <span class="grifo anima d2">linguagem simples</span> podem ampliar a comunicação e o alcance desses dados <b style="white-space:nowrap">sem deturpá-los</b>.</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 40 s. Apresentar a hipótese antes da pergunta: ela parte da Márcia, da Júlia e do Marcos. O problema não está no rigor do dado, mas em para quem ele foi desenhado. Destacar "sem deturpá-los": simplificar a linguagem não é simplificar o dado.</aside>
+</section>
+
+<!-- ============ 4 · PERGUNTA ============ -->
+<section class="c-azul">
+  <div class="s centro">
+    <span class="licao"><b>Lição 01</b> Pergunta de pesquisa</span>
+    <p class="frase m" style="max-width:34ch;font-size:44px;line-height:1.18">De que maneira as <span class="grifo anima">escolhas de representação visual</span> dos dados da pesquisa TIC Educação 2025 operam como estratégias de mediação comunicacional e como podem ser <span class="grifo anima d2">aprimoradas</span>, a partir dos princípios do design da informação, para contemplar públicos não especializados?</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 40 s. Ler a pergunta e destacar as duas palavras-chave: "escolhas de representação visual" (a parte de pesquisa) e "aprimoradas" (a parte de produto).</aside>
+</section>
+
+<!-- ============ 5 · OBJETIVOS ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 01</b> Objetivos</span>
+    <div class="grow" style="display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto 1fr;column-gap:28px;row-gap:10px;margin-top:6px;padding-bottom:20px">
+      <span class="rot mono" style="font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--sec-texto)">Objetivo geral</span>
+      <span class="rot mono" style="font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--sec-texto)">Objetivos específicos</span>
+      <div class="folha fio" style="padding:28px 32px;display:flex;align-items:center">
+        <p style="font-size:26px;line-height:1.4">Desenvolver um protótipo de uma plataforma de visualização de dados, a <span class="grifo"><b>Bússola da Educação</b></span>, que tem como enfoque facilitar a comunicação dos indicadores da pesquisa TIC Educação 2025 para leitores com menor letramento em dados.</p>
+      </div>
+      <div style="display:grid;grid-template-rows:repeat(4,1fr);gap:12px">
+        <div class="folha fragment sobe c-teal" style="display:grid;grid-template-columns:52px 1fr;align-items:center;padding:14px 24px">
+          <span class="num" style="font-size:40px;color:var(--sec)">1</span>
+          <p style="font-size:23px;line-height:1.3">Categorizar o ecossistema de divulgação dos resultados da TIC Educação.</p>
+        </div>
+        <div class="folha fragment sobe c-laranja" style="display:grid;grid-template-columns:52px 1fr;align-items:center;padding:14px 24px">
+          <span class="num" style="font-size:40px;color:var(--sec)">2</span>
+          <p style="font-size:23px;line-height:1.3">Analisar as escolhas de design dos materiais com uma matriz própria.</p>
+        </div>
+        <div class="folha fragment sobe c-roxo" style="display:grid;grid-template-columns:52px 1fr;align-items:center;padding:14px 24px">
+          <span class="num" style="font-size:40px;color:var(--sec)">3</span>
+          <p style="font-size:23px;line-height:1.3">Fundamentar as decisões de design da plataforma com base na literatura e na análise.</p>
+        </div>
+        <div class="folha fragment sobe c-rosa" style="display:grid;grid-template-columns:52px 1fr;align-items:center;padding:14px 24px">
+          <span class="num" style="font-size:40px;color:var(--sec)">4</span>
+          <p style="font-size:23px;line-height:1.3">Desenvolver e documentar o protótipo, discutindo possibilidades e limitações.</p>
+        </div>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min 10 s. Ler o objetivo geral e passar pelos específicos na ordem em que aparecem: eles são o roteiro da apresentação (ecossistema → matriz → decisões de design → protótipo).</aside>
+</section>
+
+<!-- ============ 5 · TRÊS CAMINHOS ============ -->
+<section class="c-roxo">
+  <div class="s">
+    <span class="licao"><b>Lição 02</b> Fundamentação · revisão bibliográfica</span>
+    <h2>Três caminhos para o referencial teórico</h2>
+    <div style="display:flex;flex-direction:column;gap:18px;margin-top:8px">
+      <div class="folha fragment sobe c-teal" style="display:grid;grid-template-columns:80px 1fr;align-items:center;padding:18px 24px">
+        <span class="num" style="font-size:60px;color:var(--sec)">1</span>
+        <div><h3 style="font-size:28px">Datificação e desigualdade informacional</h3><p class="mono muted" style="font-size:16px;margin-top:6px">Van Dijk (2005) · Gray (2004) · Gondwe (2025)</p></div>
+      </div>
+      <div class="folha fragment sobe c-laranja" style="display:grid;grid-template-columns:80px 1fr;align-items:center;padding:18px 24px">
+        <span class="num" style="font-size:60px;color:var(--sec)">2</span>
+        <div><h3 style="font-size:28px">Comunicação visual, design da informação e visualização de dados</h3><p class="mono muted" style="font-size:16px;margin-top:6px">Spinillo (2023) · Giannella (2023) · Knaflic (2016)</p></div>
+      </div>
+      <div class="folha fragment sobe c-roxo" style="display:grid;grid-template-columns:80px 1fr;align-items:center;padding:18px 24px">
+        <span class="num" style="font-size:60px;color:var(--sec)">3</span>
+        <div><h3 style="font-size:28px">Retórica e a falsa neutralidade dos gráficos</h3><p class="mono muted" style="font-size:16px;margin-top:6px">Tufte (1983) · Bateman et al. (2010) · D'Ignazio e Klein (2020)</p></div>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 40 s. Apresentar o mapa da revisão antes de entrar em cada eixo.
+  1. Datificação e desigualdade informacional: ter acesso ao dado não é o mesmo que compreendê-lo (Van Dijk, Gray, Gondwe).
+  2. Comunicação visual, design da informação e visualização de dados: o código visual pode aproximar ou afastar o leitor (Spinillo, Giannella, Knaflic).
+  3. Retórica e falsa neutralidade dos gráficos: toda visualização faz escolhas, e elas precisam ficar explícitas (Tufte, Bateman et al., D'Ignazio e Klein).</aside>
+</section>
+
+<!-- ============ 6 · CAMINHO 1 ============ -->
+<section class="c-teal">
+  <div class="s">
+    <span class="licao"><b>Caminho 1</b> Datificação e desigualdade informacional</span>
+    <div style="display:grid;grid-template-columns:1fr 520px;gap:32px;align-items:center">
+      <p class="frase m" style="font-size:46px">Disponibilizar dados não é o mesmo que <span class="grifo">fazê-los ser compreendidos.</span></p>
+      <div class="recorte" style="height:290px"><img src="img/defesa/tabela-cetic.gif" alt="Animação de uma tabela de resultados do Cetic.br rolando, cheia de números"></div>
+    </div>
+    <div class="g3" style="margin-top:6px">
+      <div class="folha fragment sobe"><span class="autor">Van Dijk (2005)</span><p>A desigualdade migrou do acesso para a habilidade e o uso.</p></div>
+      <div class="folha fragment sobe"><span class="autor">Gray (2004)</span><p>As estatísticas chegam a mais gente, em tabelas sem explicação.</p></div>
+      <div class="folha fragment sobe"><span class="autor">Gondwe (2025)</span><p>Quem fica de fora do dado fica exposto à desinformação.</p></div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 50 s. Caminho 1. Aponte a tabela do Cetic.br.
+  FALA: "Para Van Dijk, a desigualdade digital migrou do acesso para a habilidade e o uso. Gray mostra que as estatísticas chegam a um público cada vez menos letrado em dados, muitas vezes em tabelas como esta. E Gondwe lembra que, quando o leitor fica de fora, abre-se espaço para a desinformação."
+  COLA DOS AUTORES
+  • VAN DIJK (2005), The deepening divide: a divisão digital não sumiu com o acesso barato; se aprofundou e passou do acesso físico para a habilidade e o uso. Acesso em 4 etapas: motivacional, material, habilidades e uso. 3 habilidades: operacionais, informacionais e estratégicas. → Ler um gráfico é habilidade informacional.
+  • GRAY (2004), Data and statistical literacy for librarians: as estatísticas chegam a um público cada vez maior e menos letrado em dados, muitas vezes em tabelas sem texto explicativo. → É o caso da tabela do Cetic.br neste slide.
+  • GONDWE et al. (2025), Misinformation and digital inequalities: grupos diferentes se expõem e reagem de modo diferente à informação falsa. → Quem fica de fora do dado oficial fica mais exposto.</aside>
+</section>
+
+<!-- ============ 7 · CAMINHO 2 ============ -->
+<section class="c-laranja">
+  <div class="s">
+    <!-- foto presa ao canto inferior direito da folha: as bordas do recorte ficam fora do slide -->
+    <div class="canto-foto">
+      <img src="img/defesa/freire.png" alt="Fotografia de Paulo Freire" style="height:530px;right:-175px">
+    </div>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;gap:0;max-width:600px;flex:1">
+      <span class="licao"><b>Caminho 2</b> O leitor já lê o mundo</span>
+      <blockquote class="citacao">
+        <p>A <span class="grifo anima">leitura do mundo</span> precede a leitura da palavra.</p>
+        <cite>Paulo Freire, 1989</cite>
+      </blockquote>
+      <ul class="autores-lista" style="margin-top:30px">
+        <li class="fragment sobe"><span class="autor">Freire (1989)</span><p>O leitor já traz a sua leitura do mundo.</p></li>
+        <li class="fragment sobe"><span class="autor">Spinillo (2023)</span><p>O designer deve ter empatia com o letramento do leitor.</p></li>
+        <li class="fragment sobe"><span class="autor">Giannella (2023)</span><p>Desenhar dados exige vários letramentos, não só o visual.</p></li>
+      </ul>
+      <p class="tese fragment sobe" style="margin-top:auto;margin-bottom:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>A dificuldade diante de um gráfico diz mais sobre o <b>código visual</b> do que sobre o leitor.</span></p>
+    </div>
+  </div>
+  <aside class="notes">Tempo: 1 min 20 s. Dar ênfase: ponto que a orientadora pediu para desenvolver. Desloca o foco da suposta limitação do receptor para as escolhas de quem produz. Spinillo e o letramento visual-gráfico; o designer com dimensão empática.</aside>
+</section>
+
+<!-- ============ 8 · CAMINHO 3 ============ -->
+<section class="c-roxo" data-auto-animate data-auto-animate-duration="0.9">
+  <div class="s">
+    <span class="licao"><b>Caminho 3</b> Nenhum gráfico é neutro</span>
+    <h2><span class="grifo">Minimalismo</span> não é neutralidade.</h2>
+    <div class="g2" style="gap:24px">
+      <div><div class="recorte" data-id="periscopic" style="height:220px;background:#111"><img src="img/defesa/usgundeaths.gif" alt="Animação da visualização U.S. Gun Killings, da Periscopic: arcos laranja de vidas interrompidas"></div><p class="fonte">Fonte: Periscopic, U.S. Gun Deaths (2013)</p></div>
+      <div><div class="recorte" style="height:220px"><img src="img/defesa/fbi-csv.png" alt="Os mesmos dados em formato bruto: linhas de texto separadas por vírgulas"></div><p class="fonte">Fonte: FBI, Supplementary Homicide Reports (2010)</p></div>
+    </div>
+    <div class="g3">
+      <div class="folha fragment sobe"><span class="autor">Tufte (1983)</span><p>Menos <i>chartjunk</i>, mais dado: cortar tudo o que não informa.</p></div>
+      <div class="folha fragment sobe"><span class="autor">Bateman et al. (2010) · Lima (2023)</span><p>Pictogramas e metáforas ajudam o leigo a entender e a lembrar.</p></div>
+      <div class="folha fragment sobe"><span class="autor">Hullman e Diakopoulos (2011) · Kennedy et al. (2016) · D'Ignazio e Klein (2020)</span><p>Todo gráfico faz escolhas; até o visual “limpo” persuade.</p></div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min 20 s. Tufte e o data-ink versus os estudos que mostram que elementos pictóricos ajudam a reter a informação (Bateman). D'Ignazio e Klein: a neutralidade como "truque de Deus". Conclusão para a dissertação: para alcançar públicos diversos, recursos visuais e retóricos podem reduzir a desigualdade informacional, desde que as escolhas fiquem explícitas.</aside>
+</section>
+
+<!-- ============ 9b · PERISCOPIC AMPLIADO ============ -->
+<section class="c-roxo" data-auto-animate data-auto-animate-duration="0.9">
+  <div class="s">
+    <span class="licao"><b>Caminho 3</b> Periscopic · U.S. Gun Deaths</span>
+    <div>
+      <div class="recorte" data-id="periscopic" style="background:#111;height:420px"><img src="img/defesa/usgundeaths.gif" alt="Animação da visualização U.S. Gun Killings, da Periscopic, ampliada: cada arco é uma pessoa morta por arma de fogo; o trecho laranja é a vida vivida e o cinza, os anos que ela ainda poderia viver"></div>
+      <p class="fonte">Fonte: Periscopic, U.S. Gun Deaths (2013)</p>
+    </div>
+    <div class="g3" style="margin-top:-8px">
+      <div class="folha fragment sobe c-laranja" style="padding:12px 18px"><span class="rot">Laranja</span><p style="font-size:19px;line-height:1.3">A vida que a pessoa viveu.</p></div>
+      <div class="folha fragment sobe c-grafite" style="padding:12px 18px"><span class="rot">Cinza</span><p style="font-size:19px;line-height:1.3">Os anos que ela ainda poderia viver.</p></div>
+      <div class="folha fragment sobe" style="padding:12px 18px"><span class="rot">O dado</span><p style="font-size:19px;line-height:1.3">Cada morte vira <b>anos roubados</b>.</p></div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 40 s. Deixar a animação correr. Cada arco é uma pessoa morta por arma de fogo nos EUA: o laranja é a vida vivida, o cinza é o tempo que ela ainda teria. A mesma tabela do FBI vira "anos roubados". É uma escolha retórica explícita, e é isso que a torna memorável: nenhum gráfico é neutro.</aside>
+</section>
+
+<!-- ============ 9c · ESTUDO DE CASO: METODOLOGIA ============ -->
+<section class="c-teal">
+  <div class="s">
+    <span class="licao"><b>Lição 03</b> Método · estudo de caso</span>
+    <h2 style="font-size:40px">Estudo de caso: a divulgação da TIC Educação <span style="color:var(--tinta-suave)">(Cetic.br)</span></h2>
+    <div class="g3 grow" style="align-items:stretch;margin-top:10px;padding-bottom:24px">
+      <div class="folha fio" style="padding:26px 28px;display:flex;flex-direction:column">
+        <span class="num" style="font-size:48px;color:var(--sec)">1</span>
+        <span class="autor" style="margin-top:16px">Estudo de caso · Yin (2015)</span>
+        <p style="font-size:23px;line-height:1.35">Investigar um fenômeno atual dentro do seu contexto real.</p>
+        <p style="font-size:18px;line-height:1.4;margin-top:12px;color:var(--tinta-suave)">Indicado para perguntas de “como” e “por quê”, quando o pesquisador não controla os acontecimentos e a fronteira entre fenômeno e contexto não é nítida.</p>
+        <p style="font-size:17px;line-height:1.4;margin-top:auto;padding-top:14px;border-top:1px dashed var(--linha)"><b>Nesta pesquisa:</b> os materiais de divulgação analisados como são publicados, não em laboratório.</p>
+      </div>
+      <div class="folha fio fragment sobe" style="padding:26px 28px;display:flex;flex-direction:column">
+        <span class="num" style="font-size:48px;color:var(--sec)">2</span>
+        <span class="autor" style="margin-top:16px">Generalização analítica</span>
+        <p style="font-size:23px;line-height:1.35">Os achados são comparados com as teorias, não com uma amostra estatística.</p>
+        <p style="font-size:18px;line-height:1.4;margin-top:12px;color:var(--tinta-suave)">Um único caso não representa uma população; ele testa e amplia proposições teóricas. Por isso a teoria vem antes da análise.</p>
+        <p style="font-size:17px;line-height:1.4;margin-top:auto;padding-top:14px;border-top:1px dashed var(--linha)"><b>Nesta pesquisa:</b> a matriz de análise nasce da revisão bibliográfica.</p>
+      </div>
+      <div class="folha fio fragment sobe" style="padding:26px 28px;display:flex;flex-direction:column">
+        <span class="num" style="font-size:48px;color:var(--sec)">3</span>
+        <span class="autor" style="margin-top:16px">Gil</span>
+        <p style="font-size:23px;line-height:1.35">Pesquisa aplicada e qualitativa.</p>
+        <p style="font-size:18px;line-height:1.4;margin-top:12px;color:var(--tinta-suave)"><b>Aplicada:</b> gera conhecimento para resolver um problema concreto. <b>Qualitativa:</b> interpreta escolhas e sentidos, em vez de medir frequências.</p>
+        <p style="font-size:17px;line-height:1.4;margin-top:auto;padding-top:14px;border-top:1px dashed var(--linha)"><b>Nesta pesquisa:</b> a análise resulta num produto, o protótipo da Bússola da Educação.</p>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Estudo de caso (Yin, 2015): investigar um fenômeno atual dentro do seu contexto real. Serve para perguntas de "como" e "por quê", quando não controlo os acontecimentos. Aqui, olho os materiais do Cetic.br como eles são publicados.
+  [avançar] Generalização analítica: um caso não representa uma população; ele dialoga com a teoria. Por isso a teoria veio antes: a matriz nasce da revisão bibliográfica.
+  [avançar] Pesquisa aplicada e qualitativa (Gil): aplicada porque resolve um problema concreto e gera um produto, a Bússola; qualitativa porque interpreta escolhas de design, não mede frequências.</aside>
+</section>
+
+<!-- ============ 9 · ESTUDO DE CASO ============ -->
+<section class="c-teal">
+  <div class="s">
+    <span class="licao"><b>Lição 03</b> Método · estudo de caso</span>
+    <div style="display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center;margin-top:8px">
+      <img src="img/defesa/cetic-logo.png" alt="cetic.br" style="width:240px;margin:0">
+      <p style="font-size:24px;line-height:1.4"><b>Centro Regional de Estudos para o Desenvolvimento da Sociedade da Informação.</b> Publica, todo ano, pesquisas sobre o uso das tecnologias digitais no Brasil: domicílios, empresas, saúde, cultura e educação.</p>
+    </div>
+    <h3 style="font-size:30px;margin-top:22px">A quem os dados da TIC Educação se destinam</h3>
+    <div class="publico" style="margin-top:34px">
+      <div class="p">Gestores públicos</div>
+      <div class="p">Organizações da sociedade civil</div>
+      <div class="p">Pesquisadores</div>
+      <div class="p foco fragment sobe">Comunidade escolar</div>
+    </div>
+    <p class="muted" style="font-size:17px">Usuários dos dados apontados pelo próprio Cetic.br, em matéria do Porvir. A comunidade escolar (gestores, alunos e professores, como a Márcia, a Júlia e o Marcos) aparece ao lado de públicos especializados, e é para ela que a Bússola foi pensada.</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min 30 s (com os dois próximos). Por que esse objeto: relevância pública e diversidade de formatos de divulgação (tabelas, relatórios, ferramenta de visualização).
+  A quem se destinam os dados: o relatório metodológico não delimita o público, mas o Cetic.br, em matéria do Porvir, aponta como usuários gestores públicos, organizações da sociedade civil, pesquisadores e a própria comunidade escolar. A comunidade escolar está entre os destinatários declarados, ao lado de públicos especializados, que já leem relatórios densos. É ela o foco da Bússola.</aside>
+</section>
+
+<!-- ============ 10 · 112 TABELAS ============ -->
+<section class="c-teal">
+  <div class="s">
+    <span class="licao"><b>Lição 03</b> Método · estudo de caso</span>
+    <h2><span class="num grifo" style="font-size:72px">112</span> tabelas de indicadores em 2 unidades de análise</h2>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;margin-top:10px">
+      <div class="waffle" id="waffle" role="img" aria-label="112 quadrados: 99 azuis de escolas e 13 verdes de gestores escolares"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <div style="border-left:6px solid var(--azul);padding-left:16px"><p class="num" style="font-size:48px;color:var(--azul)">99 <span style="font-size:26px;color:var(--tinta)">tabelas · Escolas</span></p><p class="muted" style="font-size:18px;margin-top:4px">Total de escolas de Ensino Fundamental e Médio</p></div>
+        <div style="border-left:6px solid var(--teal);padding-left:16px"><p class="num" style="font-size:48px;color:var(--teal)">13 <span style="font-size:26px;color:var(--tinta)">tabelas · Gestores escolares</span></p><p class="muted" style="font-size:18px;margin-top:4px">Total de gestores de escolas de Ensino Fundamental e Médio</p></div>
+        <div class="fragment" data-acao="foco45" style="background:var(--postit);padding:14px 18px;border-radius:2px"><p style="font-size:20px">A Bússola usa <b class="num" style="font-size:30px">45</b>: as 13 de gestores e 32 das 99 de escolas.</p></div>
+      </div>
+    </div>
+    <p class="refs">Fonte: NIC.br/Cetic.br, TIC Educação 2025</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Ler o gráfico com a banca: cada quadrado é uma tabela. A TIC Educação 2025, edição mais recente, publica 112 tabelas em duas unidades de análise: 99 de escolas (azul) e 13 de gestores escolares (verde). Em anos ímpares, a coleta é feita só com gestores e escolas; alunos, professores e coordenadores entram nos anos pares.
+  [avançar] A Bússola usa 45 dessas tabelas: as 13 de gestores e 32 das 99 de escolas.
+  Achado já no diagnóstico: a ferramenta interativa do Cetic mostrava dados de educação só até 2023, e de alunos até 2022.</aside>
+</section>
+
+<!-- ============ 11 · TRÊS MATERIAIS ============ -->
+<section class="c-teal">
+  <div class="s">
+    <span class="licao"><b>Lição 03</b> Método · estudo de caso</span>
+    <h2>A pesquisa é divulgada através de <span class="grifo">3 materiais</span> de divulgação</h2>
+    <div class="g3 materiais">
+      <figure class="folha fio fragment sobe"><span class="rot">Material 1 · interativo</span><div class="quadro"><img src="img/defesa/ferramenta.png" alt="Ferramenta de visualização de dados do Cetic.br"></div><figcaption>Ferramenta de dados</figcaption></figure>
+      <figure class="folha fio fragment sobe"><span class="rot">Material 2 · slides</span><div class="quadro"><img src="img/defesa/apresentacao.png" alt="Slide da apresentação dos principais resultados"></div><figcaption>Apresentação dos principais resultados</figcaption></figure>
+      <figure class="folha fio fragment sobe"><span class="rot">Material 3 · publicação</span><div class="quadro"><img src="img/defesa/livro-grafico.png" alt="Gráfico de barras do livro completo"></div><figcaption>Livro completo</figcaption></figure>
+    </div>
+    <p class="refs">Yin (2015) · Cetic.br · TIC Educação 2025</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Diversidade de formatos de divulgação: a ferramenta interativa, a apresentação dos principais resultados (coletiva de imprensa) e o livro completo; além do resumo executivo.</aside>
+</section>
+
+<!-- ============ 12b · MATRIZ EM TABELA ============ -->
+<section class="c-teal">
+  <div class="s" style="gap:16px">
+    <span class="licao"><b>Lição 03</b> Método · como a matriz é preenchida</span>
+    <h2 style="font-size:34px">Cada material passa pelos 22 critérios, <span class="grifo">um a um</span></h2>
+    <div class="ficha-grid">
+      <table class="ficha"><thead><tr><th>Nº</th><th>Critério</th><th>A</th><th>P</th><th>N</th><th>NA</th><th>NT</th></tr></thead><tbody class="c-azul"><tr class="dim-l"><th colspan="7">1. Organização e hierarquização</th></tr><tr><td class="n">1.1</td><td>Cor estratégica</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">1.2</td><td>Atributos pré-atentivos</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">1.3</td><td>Hierarquia visual</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">1.4</td><td>Sem elementos sem função</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">1.5</td><td>Cores consistentes</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody><tbody class="c-teal"><tr class="dim-l"><th colspan="7">2. Representação e integridade</th></tr><tr><td class="n">2.1</td><td>Tipo de gráfico adequado</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">2.2</td><td>Escala honesta</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">2.3</td><td>Base explícita</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">2.4</td><td>Valores rotulados</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody><tbody class="c-laranja"><tr class="dim-l"><th colspan="7">3. Contextualização e inteligibilidade</th></tr><tr><td class="n">3.1</td><td>Título com conclusão</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">3.2</td><td>Texto que conduz a leitura</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">3.3</td><td>Números em destaque</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">3.4</td><td>Linguagem do leitor</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">3.5</td><td>Recursos pictóricos</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">3.6</td><td>Escalas reconhecíveis</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody></table>
+      <div class="ficha-dir">
+        <table class="ficha"><thead><tr><th>Nº</th><th>Critério</th><th>A</th><th>P</th><th>N</th><th>NA</th><th>NT</th></tr></thead><tbody class="c-roxo"><tr class="dim-l"><th colspan="7">4. Transparência da mediação</th></tr><tr><td class="n">4.1</td><td>Fonte e ano</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">4.2</td><td>Margem de erro</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">4.3</td><td>Escolhas explícitas</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody><tbody class="c-rosa"><tr class="dim-l"><th colspan="7">5. Interatividade e autonomia</th></tr><tr><td class="n">5.1</td><td>Filtrar e recortar</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">5.2</td><td>Comparar grupos ou períodos</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">5.3</td><td>Camada que conduz e camada que explora</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr><td class="n">5.4</td><td>Funciona no celular</td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody></table>
+        <div class="escala-def fragment sobe">
+          <span class="rot">Cada critério recebe</span>
+          <div><i class="e-a">A</i><p><b>Atende</b> · presente em todos os gráficos</p></div>
+          <div><i class="e-p">P</i><p><b>Atende parcialmente</b> · na maioria, ou incompleto</p></div>
+          <div><i class="e-n">N</i><p><b>Não atende</b> · ausente ou usado ao contrário</p></div>
+          <div><i class="e-na">NA</i><p><b>Não se aplica</b> · o material não comporta o recurso</p></div>
+          <div><i class="e-nt">NT</i><p><b>Não testado</b> · não foi possível verificar</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="refs">Fonte: elaborado pelo autor (2026), Quadros 3 e 8 da dissertação</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min 30 s. A matriz junta os três caminhos da revisão num instrumento de análise. A teoria veio antes da análise (Yin, 2015): cada critério é uma pergunta ligada a um autor. São 22 critérios em 5 dimensões:
+  1. Organização e hierarquização (5): a cor destaca o essencial ou só decora? (Knaflic)
+  2. Representação e integridade (4): a escala é honesta e a base do percentual está explícita? (Tufte, Dastani)
+  3. Contextualização e inteligibilidade (6): o título traz a conclusão ou só nomeia o indicador? (Knaflic, Freire, Spinillo, Bateman)
+  4. Transparência da mediação (3): fonte, margem de erro e escolhas de recorte estão visíveis? (D'Ignazio e Klein, Kennedy)
+  5. Interatividade e autonomia (4): o leitor pode filtrar, comparar e explorar sozinho? (Yau, Giannella e Souza)
+  COMO PREENCHER: cada material recebe uma resposta por critério.
+  • Atende (A): o recurso está presente em todos os gráficos do material.
+  • Atende parcialmente (P): presente na maioria das visualizações, ou em todas, mas não de forma plena.
+  • Não atende (N): ausente em todas as visualizações, ou presente de maneira contrária.
+  • Não se aplica (NA): a natureza do material não é compatível com o recurso (ex.: interatividade num PDF). Não conta como deficiência.
+  • Não testado (NT): não foi possível verificar (ex.: a Ferramenta no celular, critério 5.4).
+  A classificação é justificada qualitativamente, material a material. A mesma ficha avaliou os quatro materiais do Cetic.br e depois a Bússola.
+  Ressalva: não é uma escala validada de compreensão; avalia características comunicacionais, não a leitura real do público.</aside>
+</section>
+
+<!-- ============ 15 · APRESENTAÇÃO ============ -->
+<section class="c-laranja">
+  <div class="s">
+    <span class="licao"><b>Lição 04</b> Análise · aplicação da matriz</span>
+    <div class="analise">
+      <div class="esq">
+        <h2 style="font-size:38px">Apresentação dos principais resultados</h2>
+        <p class="subt">Depende da fala de quem apresenta</p>
+        <div class="recorte" style="margin-top:18px"><img src="img/defesa/apresentacao.png" alt="Slide do Cetic.br com três gráficos de rosca: 71%, 23% e 22%"></div>
+        <p class="fonte">Fonte: NIC.br/Cetic.br, Apresentação dos Principais Resultados, TIC Educação 2025</p>
+      </div>
+      <div class="lista-av">
+        <div class="sim fragment sobe"><h3><span class="etq sim">O que atende</span></h3><ul>
+          <li>Hierarquia visual consistente</li><li>Gráficos limpos, com eixo de 0 a 100</li><li>Valores rotulados e base clara</li><li>Fonte indicada em todos os gráficos</li></ul></div>
+        <div class="nao fragment sobe"><h3><span class="etq nao">O que não atende</span></h3><ul>
+          <li>Cores mudam de sentido entre os gráficos</li><li>Roscas onde caberia um número grande</li><li>Títulos técnicos e poucas frases explicativas</li><li>Siglas como “EF” e nenhum pictograma</li><li>Sem margem de erro nas comparações</li></ul></div>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Apresentação dos principais resultados (31 slides, coletiva de imprensa, público declarado: jornalistas). Boa hierarquia e gráficos limpos, mas a interpretação ficava na fala do apresentador; o documento sozinho entrega os dados sem a leitura. Cores sem significado fixo, roscas, siglas e nenhuma margem de erro nas comparações entre anos.</aside>
+</section>
+
+<!-- ============ 17 · LIVRO COMPLETO ============ -->
+<section class="c-laranja">
+  <div class="s">
+    <span class="licao"><b>Lição 04</b> Análise · aplicação da matriz</span>
+    <div class="analise">
+      <div class="esq">
+        <h2 style="font-size:38px">Livro completo (2024)</h2>
+        <p class="subt">Rigoroso, mas feito para especialistas</p>
+        <div style="display:flex;gap:18px;flex:1;min-height:0;margin-top:18px">
+          <div class="recorte" style="flex:1"><img src="img/defesa/livro-capa.png" alt="Capa do livro completo TIC Educação 2024"></div>
+          <div class="recorte" style="flex:1"><img src="img/defesa/livro-pagina.png" alt="Página da metodologia do livro, com fórmula de probabilidade de seleção"></div>
+        </div>
+        <p class="fonte">Fonte: NIC.br/Cetic.br, Livro Completo, TIC Educação 2024</p>
+      </div>
+      <div class="lista-av" style="gap:14px;padding-bottom:30px">
+        <div class="sim fragment sobe"><h3><span class="etq sim">O que atende</span></h3><ul>
+          <li>Hierarquia e cores de anos padronizadas</li><li>Escala de 0 a 100 e base explícita</li><li>Texto guia o leitor até os gráficos</li><li>Metodologia explica as escolhas</li></ul></div>
+        <div class="nao fragment sobe"><h3><span class="etq nao">O que não atende</span></h3><ul>
+          <li>Sem destaque; o vermelho tem vários sentidos</li><li>Gráficos de pontos sem valores rotulados</li><li>Títulos descritivos, sem números em destaque</li><li>Linguagem acadêmica e nenhum pictograma</li><li>Margem de erro só na metodologia</li></ul></div>
+        <div class="nota-resumo fragment sobe"><span class="rot">E o resumo executivo?</span><p>Mesmo conteúdo em 8 páginas, com <b>números em destaque</b> e <b>guia de leitura das tabelas</b>.</p></div>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Livro completo 2024 (152 páginas). Rigoroso e transparente: a metodologia explica as escolhas e a margem de erro. Mas a linguagem é acadêmica, sem pictogramas, escalas reconhecíveis ou números em destaque; foi feito para especialistas, não para a comunidade escolar.
+  Resumo executivo (8 páginas): tem o mesmo conteúdo do livro, mas é o material com mais mediação textual: números em destaque (big numbers) e uma figura que ensina a ler as tabelas. Mesmo assim, reaproveita cores com sentidos diferentes, o eixo esconde a lacuna de 2021 e não mostra margem de erro.
+  Fechamento: os quatro materiais seguem boas práticas e têm rigor estatístico; falta a mediação para o leitor. Nenhum deles atende o critério do título-conclusão.</aside>
+</section>
+
+<!-- ============ 14 · FERRAMENTA ============ -->
+<section class="c-laranja">
+  <div class="s">
+    <span class="licao"><b>Lição 04</b> Análise · aplicação da matriz</span>
+    <div class="analise">
+      <div class="esq">
+        <h2 style="font-size:38px">Ferramenta de visualização de dados</h2>
+        <p class="subt">Correta, mas se encontra fora do ar</p>
+        <div class="recorte" style="margin-top:18px"><img src="img/defesa/ferramenta.png" alt="Ferramenta de visualização do Cetic.br: barras horizontais do indicador C4"></div>
+        <p class="fonte">Fonte: NIC.br/Cetic.br, ferramenta de visualização de dados (consulta em março de 2026)</p>
+      </div>
+      <div class="lista-av">
+        <div class="sim fragment sobe"><h3><span class="etq sim">O que atende</span></h3><ul>
+          <li>Barras horizontais com eixo de 0 a 100</li><li>Números em destaque ao lado do gráfico</li><li>Fonte e margem de erro disponíveis</li><li>Filtros e troca do tipo de gráfico</li></ul></div>
+        <div class="nao fragment sobe"><h3><span class="etq nao">O que não atende</span></h3><ul>
+          <li>Sem cor de destaque para o ponto principal</li><li>Base do percentual não informada</li><li>Título só nomeia o indicador</li><li>Vocabulário técnico da pesquisa</li><li>Dados só até 2023 (alunos, até 2022)</li></ul></div>
+      </div>
+    </div>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Ferramenta de visualização (indicador C4, março de 2026). É tecnicamente correta e mais acessível que as tabelas. O limite não está no formato do gráfico, mas na mediação entre o dado e o leitor não especializado: sem destaque, sem base explícita, título que só nomeia o indicador e vocabulário técnico. Dados defasados (até 2023) e ferramenta fora do ar em outubro de 2026.</aside>
+</section>
+
+<!-- ============ 18 · FRASE-SÍNTESE ============ -->
+<section class="c-laranja" data-transition="fade">
+  <div class="s centro">
+    <span class="licao"><b>Lição 04</b> Análise · síntese</span>
+    <p class="frase" style="font-size:66px;max-width:24ch">Os gráficos do Cetic.br são rigorosos, mas <span class="grifo">oferecem pouco apoio à interpretação.</span></p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. A desigualdade digital migrou do acesso para a habilidade e o uso (Van Dijk, 2005). Gray (2004): as estatísticas alcançam um público cada vez maior e menos letrado em dados, muitas vezes em tabelas sem texto explicativo. Quando o dado chega em formato técnico, quem não tem letramento fica de fora, o que abre espaço para desinformação (Gondwe, 2025). Fechar: é por isso que a Bússola foi pensada para quem não tem formação em estatística.</aside>
+</section>
+
+<!-- ============ 19 · TRÊS PROBLEMAS ============ -->
+<section class="c-laranja">
+  <div class="s">
+    <span class="licao"><b>Lição 04</b> Análise · síntese da análise</span>
+    <div><h2>Três problemas se repetem nos materiais</h2><p class="subt">Onde o leitor se perde</p></div>
+    <div class="g3 grow" style="gap:22px">
+      <!-- 1. cores -->
+      <div class="folha fragment sobe" style="padding:16px 18px">
+        <div class="desenho" aria-hidden="true">
+          <p class="mono" style="position:absolute;left:14px;top:10px;font-size:13px;color:var(--tinta-suave)">O VERMELHO PODE SER:</p>
+          <div style="position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between">
+            <div><div class="barra-v"><i class="r" style="height:70%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:40%"></i></div><p class="mono" style="font-size:12px;margin-top:6px">Total</p></div>
+            <div><div class="barra-v"><i style="height:60%"></i><i style="height:45%"></i><i class="r" style="height:90%"></i><i style="height:55%"></i></div><p class="mono" style="font-size:12px;margin-top:6px">Região</p></div>
+            <div><div class="barra-v"><i style="height:35%"></i><i class="r" style="height:65%"></i><i style="height:75%"></i><i style="height:50%"></i></div><p class="mono" style="font-size:12px;margin-top:6px">Rede munic.</p></div>
+            <div><div class="barra-v"><i style="height:48%"></i><i style="height:70%"></i><i style="height:58%"></i><i class="r" style="height:85%"></i></div><p class="mono" style="font-size:12px;margin-top:6px">Regras</p></div>
+          </div>
+        </div>
+        <h3>Cores que mudam de sentido</h3>
+        <p style="font-size:18px;margin-top:6px">No livro, o vermelho pode ser região, rede municipal, “colocou regras” ou total.</p>
+      </div>
+      <!-- 2. margem -->
+      <div class="folha fragment sobe" style="padding:16px 18px">
+        <div class="desenho" aria-hidden="true">
+          <div style="position:absolute;left:18px;right:18px;top:34px;display:flex;flex-direction:column;gap:26px">
+            <div style="display:grid;grid-template-columns:70px 1fr 46px;align-items:center;gap:8px;font-size:15px">
+              <span>Grupo A</span>
+              <div style="position:relative;height:18px;background:var(--trilho);border-radius:9px"><div style="position:absolute;left:0;top:0;bottom:0;width:55%;background:var(--grafite);border-radius:9px"></div><div style="position:absolute;left:49%;width:12%;top:-6px;bottom:-6px;background:color-mix(in srgb,var(--vermelho) 22%,transparent);border:2px dashed var(--vermelho);border-radius:3px"></div></div>
+              <b>55%</b>
+            </div>
+            <div style="display:grid;grid-template-columns:70px 1fr 46px;align-items:center;gap:8px;font-size:15px">
+              <span>Grupo B</span>
+              <div style="position:relative;height:18px;background:var(--trilho);border-radius:9px"><div style="position:absolute;left:0;top:0;bottom:0;width:52%;background:var(--grafite);border-radius:9px"></div><div style="position:absolute;left:46%;width:12%;top:-6px;bottom:-6px;background:color-mix(in srgb,var(--vermelho) 22%,transparent);border:2px dashed var(--vermelho);border-radius:3px"></div></div>
+              <b>52%</b>
+            </div>
+          </div>
+          <p class="mao" style="position:absolute;left:18px;bottom:10px;font-size:24px;color:var(--vermelho)">se cruzam: diferença real?</p>
+        </div>
+        <h3>Margem de erro invisível</h3>
+        <p style="font-size:18px;margin-top:6px">O leitor não sabe se poucos pontos de diferença são reais ou efeito da amostra.</p>
+      </div>
+      <!-- 3. frase -->
+      <div class="folha fragment sobe" style="padding:16px 18px">
+        <div class="desenho" aria-hidden="true">
+          <div class="balao" style="position:absolute;left:18px;top:18px;width:calc(100% - 64px)"><span class="fragment" data-fragment-index="4" style="font-family:var(--f-display);font-weight:700">cerca de 7 em cada 10</span></div>
+          <p class="num" style="position:absolute;left:18px;bottom:20px;font-size:64px">68,4%</p>
+          <p class="mono" style="position:absolute;right:16px;bottom:24px;font-size:13px;color:var(--tinta-suave);text-align:right">REDE<br>MUNICIPAL</p>
+        </div>
+        <h3>Dado sem frase</h3>
+        <p style="font-size:18px;margin-top:6px">O gráfico mostra o número, mas não diz o que ele significa.</p>
+      </div>
+    </div>
+    <p class="refs">Fonte: elaborado pelo autor (2026), com base nos materiais de divulgação da TIC Educação (NIC.br/Cetic.br)</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Antes de entrar em cada material, mostrar os três pontos em que o leitor se perde, que aparecem em mais de um deles:
+  1. Cores que mudam de sentido: no livro, o vermelho pode ser região, rede municipal, "colocou regras" ou total. O leitor não consegue aprender o código de cor (no desenho, o vermelho muda de lugar em cada grupo).
+  2. Margem de erro invisível: sem ela, o leitor não sabe se poucos pontos de diferença são reais ou efeito da amostra (no desenho, as faixas de erro das duas barras se sobrepõem).
+  3. Dado sem frase: o gráfico mostra o número, mas não diz o que ele significa; o título só nomeia o indicador (no desenho, o balão de fala está vazio). [avançar] A frase que falta: "cerca de 7 em cada 10".</aside>
+</section>
+
+<!-- ============ 20 · DEMONSTRAÇÃO AO VIVO ============ -->
+<section class="c-azul">
+  <div class="s" style="gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="licao"><b>Lição 05</b> A Bússola da Educação</span>
+      <span class="mao" style="font-size:26px">navegue ao vivo ↓</span>
+    </div>
+    <div class="navegador">
+      <div class="barra"><i></i><i></i><i></i><span>bussoladaeducacao.com.br</span></div>
+      <div class="tela"><iframe data-src="https://bussoladaeducacao.com.br/" title="Site da Bússola da Educação" loading="lazy"></iframe></div>
+    </div>
+  </div>
+  <aside class="notes">Demonstração ao vivo do site (precisa de internet). Roteiro sugerido, uma pergunta por persona: MÁRCIA → Escolas › Conexão (internet em sala de aula). JÚLIA → Escolas › Regras, IA e proteção de dados. MARCOS → Escolas › Equipamentos e depois Compare grupos, recortando por rede, região e zona rural ou urbana. Clique dentro do quadro para navegar; para voltar a controlar os slides, clique fora do quadro ou use as setas depois de clicar na margem. Se a internet falhar, ir direto para o próximo slide (QR code) e para o cartão da conclusão.</aside>
+</section>
+
+<!-- ============ 21 · ACESSAR SITE ============ -->
+<section class="c-azul">
+  <div class="s centro">
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <span class="licao"><b>Lição 05</b> A Bússola da Educação</span>
+        <img src="img/defesa/marca-nome.svg" alt="Bússola da Educação" style="width:520px;margin:0">
+        <p class="lead">A TIC Educação 2025 em <span class="grifo" style="color:var(--tinta)">linguagem simples</span>, pensada para a comunidade escolar.</p>
+        <p><a class="botao" href="https://bussoladaeducacao.com.br" target="_blank" rel="noopener">Acessar site <span aria-hidden="true">→</span></a></p>
+        <p class="mono muted" style="font-size:18px">bussoladaeducacao.com.br</p>
+      </div>
+      <div class="postit" style="rotate:2deg;padding:28px">
+        <img src="img/defesa/qrcode.png" alt="QR code para bussoladaeducacao.com.br" style="width:100%;margin:0;display:block;mix-blend-mode:multiply">
+        <p class="mao" style="text-align:center;margin-top:10px;color:var(--tinta)">aponte a câmera!</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Convidar a banca a abrir o site no celular pelo QR code. A Bússola foi feita para o celular, em camadas.</aside>
+</section>
+
+<!-- ============ 22 · BÚSSOLA NA MATRIZ ============ -->
+<section class="c-azul">
+  <div class="s">
+    <span class="licao"><b>Lição 05</b> Achados · a Bússola na matriz</span>
+    <h2>Aplicada a mesma matriz, a Bússola atende <span class="grifo"><span class="num">18</span> dos 22</span> critérios</h2>
+    <div class="g5" style="margin-top:10px">
+      <div class="dim c-azul fragment sobe"><span class="n">5 DE 5</span><div class="qs"><i></i><i></i><i></i><i></i><i></i></div><h3>Organização e hierarquização</h3><p>Uma cor de destaque por seção e ordem fixa de leitura.</p></div>
+      <div class="dim c-teal fragment sobe"><span class="n">3 + 1 PARCIAL</span><div class="qs"><i></i><i class="parcial"></i><i></i><i></i></div><h3>Representação e integridade</h3><p><b>Parcial:</b> Compare grupos e mapa não partem do zero.</p></div>
+      <div class="dim c-laranja fragment sobe"><span class="n">6 DE 6</span><div class="qs"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Contextualização e inteligibilidade</h3><p><b>Maior avanço:</b> frase-resumo, pictogramas e “6 em cada 10”.</p></div>
+      <div class="dim c-roxo fragment sobe"><span class="n">2 + 1 PARCIAL</span><div class="qs"><i></i><i></i><i class="parcial"></i></div><h3>Transparência da mediação</h3><p>Margem de erro sempre visível. <b>Parcial:</b> o recorte das tabelas não é explicado.</p></div>
+      <div class="dim c-rosa fragment sobe"><span class="n">2 + 2 PARCIAIS</span><div class="qs"><i class="parcial"></i><i class="parcial"></i><i></i><i></i></div><h3>Interatividade e autonomia</h3><p>Feita para o celular, em camadas. <b>Parcial:</b> um recorte por vez e só 2025.</p></div>
+    </div>
+    <div class="legenda"><span><i></i> atende</span><span><i class="parcial"></i> atende parcialmente</span></div>
+    <p class="refs">Fonte: elaborado pelo autor (2026), aplicação da matriz de análise à Bússola da Educação</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min 30 s. A Bússola passou pela mesma matriz: atende 18 dos 22 critérios e atende parcialmente 4 (2.2, 4.3, 5.1 e 5.2). Cada quadradinho é um critério; os vazados são os parciais.
+  1. Organização (5/5): cada seção tem uma única cor de destaque, e a ordem de leitura é fixa (título, frase-resumo, gráfico, faixa de variação, base e fonte).
+  2. Representação (3 + 1 parcial): o Cetic já ia bem aqui. Parcial no 2.2: o Compare grupos e o mapa partem do menor valor, não do zero; a escolha é informada e justificada.
+  3. Contextualização (6/6): o maior avanço, como esperado. Todo cartão tem uma frase que explica o achado (título analítico, Knaflic), pictogramas inspirados no Isotype, números em destaque e escalas como "6 em cada 10".
+  4. Transparência (2 + 1 parcial): fonte, ano e margem de erro em toda visualização. Parcial no 4.3: o site não explica que usa 45 das 112 tabelas, nem por quê.
+  5. Interatividade (2 + 2 parciais): pensada para o celular e em camadas. Parcial em 5.1 e 5.2: sem microdados, só um recorte por vez, e só a edição 2025.
+  Ressalva: a matriz foi aplicada pelo próprio autor, sem validação externa; avalia a aplicação dos critérios, não se o leitor entende.</aside>
+</section>
+
+<!-- ============ 23 · TRABALHOS FUTUROS ============ -->
+<section class="c-rosa">
+  <div class="s">
+    <span class="licao"><b>Lição 06</b> Conclusão · trabalhos futuros</span>
+    <div><h2>Os limites da pesquisa apontam o caminho</h2><p class="subt">Trabalhos futuros</p></div>
+    <div class="g3 futuro" style="gap:24px;margin-top:14px">
+      <div class="folha fio fragment sobe">
+        <div class="topo"><span class="pastilha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="n">LIMITE 1</span></div>
+        <h3>Sem teste com usuários</h3>
+        <p>A matriz avalia os critérios, não se o leitor entende.</p>
+        <div class="passo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><p><b>Próximo passo:</b> aplicar o questionário SUS com a comunidade escolar, na Bússola e no relatório do Cetic.br, para comparar.</p></div>
+      </div>
+      <div class="folha fio fragment sobe">
+        <div class="topo"><span class="pastilha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span><span class="n">LIMITE 2</span></div>
+        <h3>Libras automatizada</h3>
+        <p>O VLibras traduz palavra a palavra.</p>
+        <div class="passo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><p><b>Próximo passo:</b> um conteúdo pensado para Libras desde o início.</p></div>
+      </div>
+      <div class="folha fio fragment sobe">
+        <div class="topo"><span class="pastilha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span class="n">LIMITE 3</span></div>
+        <h3>Uma edição, um recorte por vez</h3>
+        <p>Sem série histórica e sem microdados, não há cruzamentos.</p>
+        <div class="passo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><p><b>Próximo passo:</b> incluir outras edições e os microdados.</p></div>
+      </div>
+    </div>
+    <p class="refs">Fonte: elaborado pelo autor (2026)</p>
+    <img class="marca-rodape" src="img/defesa/marca-nome.svg" alt="">
+  </div>
+  <aside class="notes">Tempo: 1 min. Três limites, e o que eles pedem como próximo passo:
+  1. Sem teste com usuários: a matriz avalia a aplicação dos critérios, não se o leitor entende. O próximo passo é aplicar o questionário SUS (System Usability Scale) com a comunidade escolar, tanto na Bússola quanto no relatório do Cetic.br, para comparar os dois.
+  2. Libras automatizada: o VLibras traduz palavra a palavra, o que não é a mesma coisa que conteúdo em Libras. O ideal seria produzir conteúdo pensado para Libras.
+  3. Uma edição, um recorte por vez: a plataforma só tem a edição 2025 e as tabelas publicadas, sem microdados. Por isso não há série histórica nem cruzamentos (por exemplo, escolas rurais do Norte). O script em Python já facilita incluir novas edições.</aside>
+</section>
+
+<!-- ============ 24 · CONCLUSÃO ============ -->
+<section class="c-rosa" data-transition="fade">
+  <div class="s">
+    <span class="licao"><b>Lição 06</b> Conclusão</span>
+    <div style="display:grid;grid-template-columns:1fr 460px;gap:44px;flex:1;min-height:0;align-items:center">
+      <p class="frase" style="font-size:40px;line-height:1.14">Comecei perguntando quem consegue ler este dado. Essa pergunta não é só do leitor: <span class="grifo">também é de quem comunica.</span> A Márcia, a Júlia e o Marcos sempre tiveram direito a esse dado. Esta pesquisa tentou chegar até eles.</p>
+      <div style="position:relative">
+        <p class="mao" style="position:absolute;top:-44px;left:10px;rotate:-3deg">a resposta para a Márcia ↓</p>
+        <div class="recorte" style="rotate:1.5deg"><img src="img/defesa/card-interior.png" alt="Cartão da Bússola: entre as escolas do interior, cerca de 60 em cada 100 oferecem computador e internet para os alunos"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Tempo: 40 s. "Comecei perguntando quem consegue ler este dado. Minha resposta é que essa pergunta não é só do leitor; é de quem comunica. A Márcia, a Júlia e o Marcos sempre tiveram direito a esse dado. O que esta pesquisa tentou fazer foi chegar até eles. Obrigado."
+  Terminar olhando para a banca, não para a tela. Depois, avançar para o slide de agradecimento.</aside>
+</section>
+
+<!-- ============ 25 · OBRIGADO ============ -->
+<section class="c-rosa" data-transition="fade">
+  <div class="s">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
+      <div>
+        <p class="frase" style="font-size:96px;line-height:1">Obrigado<span style="color:var(--sec)">.</span></p>
+        <p class="lead" style="margin-top:12px">A Márcia, a Júlia e o Marcos <span class="grifo" style="color:var(--tinta)">agradecem também.</span></p>
+      </div>
+      <div style="text-align:right;padding-top:14px">
+        <img src="img/defesa/marca-nome.svg" alt="Bússola da Educação" style="height:34px;margin:0 0 10px auto;display:block">
+        <p class="mono" style="font-size:17px;color:var(--tinta-suave)">bussoladaeducacao.com.br</p>
+      </div>
+    </div>
+    <div class="trio" aria-hidden="false">
+      <figure><img src="img/defesa/marcia-recorte.png" alt="Márcia, diretora, de blazer amarelo, segurando um celular" style="height:450px"><figcaption><b>Márcia</b> diretora</figcaption></figure>
+      <figure><img src="img/defesa/julia.png" alt="Júlia, aluna, segurando um tablet" style="height:465px"><figcaption><b>Júlia</b> aluna</figcaption></figure>
+      <figure style="margin-left:-30px"><img src="img/defesa/marcos.png" alt="Marcos, professor, de braços cruzados" style="height:420px"><figcaption><b>Marcos</b> professor</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes">Deixar este slide parado durante as perguntas da banca.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  // waffle: 99 escolas (32 usadas na Bússola) + 13 gestores (todas usadas)
+  (function(){
+    const w = document.getElementById('waffle');
+    for (let i = 0; i < 112; i++) {
+      const q = document.createElement('i');
+      if (i >= 99) q.className = 'g usa';
+      else if (i < 32) q.className = 'usa';
+      w.appendChild(q);
+    }
+  })();
+
+  Reveal.initialize({
+    width: 1280, height: 720, margin: 0.04,
+    center: false, hash: true, slideNumber: 'c/t',
+    transition: 'slide', backgroundTransition: 'fade',
+    controlsTutorial: false, preloadIframes: true,
+    plugins: [ RevealNotes ]
+  });
+
+  // destaque das 45 tabelas usadas pela Bússola
+  const foco = (e, on) => {
+    if (e.fragment && e.fragment.dataset.acao === 'foco45')
+      document.getElementById('waffle').classList.toggle('foco', on);
+  };
+  Reveal.on('fragmentshown', e => foco(e, true));
+  Reveal.on('fragmenthidden', e => foco(e, false));
+</script>
+</body>
+</html>
